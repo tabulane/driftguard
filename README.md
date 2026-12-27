@@ -1,0 +1,54 @@
+# DriftGuard — Secret Scanner & Config Drift Detector for VS Code
+
+Find leaked secrets in your workspace and detect configuration drift
+between `.env` files — entirely on your machine.
+
+## Features
+
+- **Scan Current File** — detects AWS keys, GitHub tokens, Slack tokens,
+  private keys, JWTs, credentialed connection strings and secret-like assignments,
+  with redacted previews (full secrets are never shown in reports)
+- **Scan Workspace** — the same scan across your project files
+- Diagnostics appear in the Problems panel, including automatically on save
+- **Compare Two .env Files (Pro)** — keys only in one file, and keys whose
+  values differ (values themselves stay hidden)
+- **Baselines (Pro)** — snapshot a known-good `.env` (SHA-256 hashes only,
+  never raw values) and diff later changes against it
+
+## Free vs Pro
+
+| Feature | Free | Pro |
+|---|:---:|:---:|
+| Scan current file / workspace | ✓ | ✓ |
+| On-save diagnostics | ✓ | ✓ |
+| Compare two .env files (drift report) | — | ✓ |
+| Baselines & change detection | — | ✓ |
+
+Pro is a one-time purchase licence sold through Gumroad:
+<https://tabulane.gumroad.com/l/driftguard-pro>. Buy the licence there,
+then run **DriftGuard: Activate License Key** and paste the key from your receipt.
+The Marketplace listing itself never asks for your legal name or address.
+
+## Commands
+
+- `DriftGuard: Scan Current File for Secrets`
+- `DriftGuard: Scan Workspace for Secrets`
+- `DriftGuard: Compare Two .env Files (Pro)`
+- `DriftGuard: Create Baseline from .env (Pro)`
+- `DriftGuard: Compare Against Baseline (Pro)`
+- `DriftGuard: Activate License Key`
+- `DriftGuard: Show License Status`
+
+## Privacy
+
+- Scanning is 100% local. Scanned file contents never leave your machine,
+  and reports only ever show masked previews of detected secrets.
+- Baselines store SHA-256 hashes of values, not the values themselves.
+- The only network request is license verification against Gumroad.
+- The license key is stored in VS Code **SecretStorage**.
+- Gumroad is the merchant of record; buyers see only the store/profile name
+  and a support email.
+
+## License
+
+MIT — see `LICENSE`.

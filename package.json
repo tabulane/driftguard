@@ -1,0 +1,71 @@
+{
+  "name": "driftguard",
+  "displayName": "DriftGuard - Secret Scanner & Config Drift Detector",
+  "description": "Scan your workspace for leaked secrets and detect .env drift between files locally in VS Code. Pro unlocks drift reports, baselines and exports.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/driftguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/driftguard/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["secrets", "scanner", "dotenv", "env", "drift", "security", "leak"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "driftguard.scanCurrentFile", "title": "DriftGuard: Scan Current File for Secrets" },
+      { "command": "driftguard.scanWorkspace", "title": "DriftGuard: Scan Workspace for Secrets" },
+      { "command": "driftguard.compareEnvFiles", "title": "DriftGuard: Compare Two .env Files (Pro)" },
+      { "command": "driftguard.createBaseline", "title": "DriftGuard: Create Baseline from .env (Pro)" },
+      { "command": "driftguard.compareBaseline", "title": "DriftGuard: Compare Against Baseline (Pro)" },
+      { "command": "driftguard.openPurchasePage", "title": "DriftGuard: Buy Pro License" },
+      { "command": "driftguard.activateLicense", "title": "DriftGuard: Activate License Key" },
+      { "command": "driftguard.deactivateLicense", "title": "DriftGuard: Deactivate License Key" },
+      { "command": "driftguard.showLicenseStatus", "title": "DriftGuard: Show License Status" }
+    ],
+    "configuration": {
+      "title": "DriftGuard",
+      "properties": {
+        "driftguard.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "driftguard.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  }
+}
