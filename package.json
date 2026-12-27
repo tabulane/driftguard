@@ -2,7 +2,7 @@
   "name": "driftguard",
   "displayName": "DriftGuard - Secret Scanner & Config Drift Detector",
   "description": "Scan your workspace for leaked secrets and detect .env drift between files locally in VS Code. Pro unlocks drift reports, baselines and exports.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tabulane",
   "license": "MIT",
   "repository": {
