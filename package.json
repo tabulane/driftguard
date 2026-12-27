@@ -47,12 +47,12 @@
       "properties": {
         "driftguard.purchaseUrl": {
           "type": "string",
-          "default": "",
+          "default": "https://tabulane.gumroad.com/l/driftguard-pro",
           "description": "URL of the Gumroad product page. Set this before publishing."
         },
         "driftguard.gumroadProductId": {
           "type": "string",
-          "default": "",
+          "default": "V1_FMTiEi0mhiYV0jrK-Uw==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
         }
       }
