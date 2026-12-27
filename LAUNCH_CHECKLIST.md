@@ -1,7 +1,7 @@
 # DriftGuard 公開チェックリスト（.vsixには含まれません）
 
 - [x] Publisher ID：`tabulane`、サポートメール：`tabulane.support@gmail.com`
-- [x] Gumroad商品「DriftGuard Pro」を作成しLicense keyを有効化（価格 $29、Publish済み）
+- [x] Gumroad商品「DriftGuard Pro」を作成しLicense keyを有効化（価格 $39、Publish済み、シート購入対応）
       https://tabulane.gumroad.com/l/driftguard-pro
 - [x] 商品URLを `driftguard.purchaseUrl`、product_id を `driftguard.gumroadProductId` のdefaultに設定済み
 - [x] PayPal Connect は接続していない
