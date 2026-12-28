@@ -2,7 +2,7 @@
   "name": "driftguard",
   "displayName": "DriftGuard - Secret Scanner & Config Drift Detector",
   "description": "Scan your workspace for leaked secrets and detect .env drift between files locally in VS Code. Pro unlocks drift reports, baselines and exports.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "tabulane",
   "license": "MIT",
   "repository": {
@@ -16,11 +16,24 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "keywords": ["secrets", "scanner", "dotenv", "env", "drift", "security", "leak"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "secrets",
+    "scanner",
+    "dotenv",
+    "env",
+    "drift",
+    "security",
+    "leak"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#1E2433",
+    "theme": "dark"
+  },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "compile": "tsc -p ./",
@@ -32,15 +45,42 @@
   },
   "contributes": {
     "commands": [
-      { "command": "driftguard.scanCurrentFile", "title": "DriftGuard: Scan Current File for Secrets" },
-      { "command": "driftguard.scanWorkspace", "title": "DriftGuard: Scan Workspace for Secrets" },
-      { "command": "driftguard.compareEnvFiles", "title": "DriftGuard: Compare Two .env Files (Pro)" },
-      { "command": "driftguard.createBaseline", "title": "DriftGuard: Create Baseline from .env (Pro)" },
-      { "command": "driftguard.compareBaseline", "title": "DriftGuard: Compare Against Baseline (Pro)" },
-      { "command": "driftguard.openPurchasePage", "title": "DriftGuard: Buy Pro License" },
-      { "command": "driftguard.activateLicense", "title": "DriftGuard: Activate License Key" },
-      { "command": "driftguard.deactivateLicense", "title": "DriftGuard: Deactivate License Key" },
-      { "command": "driftguard.showLicenseStatus", "title": "DriftGuard: Show License Status" }
+      {
+        "command": "driftguard.scanCurrentFile",
+        "title": "DriftGuard: Scan Current File for Secrets"
+      },
+      {
+        "command": "driftguard.scanWorkspace",
+        "title": "DriftGuard: Scan Workspace for Secrets"
+      },
+      {
+        "command": "driftguard.compareEnvFiles",
+        "title": "DriftGuard: Compare Two .env Files (Pro)"
+      },
+      {
+        "command": "driftguard.createBaseline",
+        "title": "DriftGuard: Create Baseline from .env (Pro)"
+      },
+      {
+        "command": "driftguard.compareBaseline",
+        "title": "DriftGuard: Compare Against Baseline (Pro)"
+      },
+      {
+        "command": "driftguard.openPurchasePage",
+        "title": "DriftGuard: Buy Pro License"
+      },
+      {
+        "command": "driftguard.activateLicense",
+        "title": "DriftGuard: Activate License Key"
+      },
+      {
+        "command": "driftguard.deactivateLicense",
+        "title": "DriftGuard: Deactivate License Key"
+      },
+      {
+        "command": "driftguard.showLicenseStatus",
+        "title": "DriftGuard: Show License Status"
+      }
     ],
     "configuration": {
       "title": "DriftGuard",
@@ -54,6 +94,11 @@
           "type": "string",
           "default": "V1_FMTiEi0mhiYV0jrK-Uw==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "driftguard.allAccessProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
     }

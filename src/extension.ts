@@ -25,7 +25,9 @@ export function activate(context: vscode.ExtensionContext): void {
       store: (key, value) => context.secrets.store(key, value),
       delete: (key) => context.secrets.delete(key),
     },
-    () => vscode.workspace.getConfiguration("driftguard").get<string>("gumroadProductId", "")
+    () => vscode.workspace.getConfiguration("driftguard").get<string>("gumroadProductId", ""),
+    fetch,
+    () => vscode.workspace.getConfiguration("driftguard").get<string>("allAccessProductId", "")
   );
 
   const diagnostics = vscode.languages.createDiagnosticCollection("driftguard");
